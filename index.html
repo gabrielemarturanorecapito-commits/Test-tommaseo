@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Tommaseo</title>
+<style>
+body{font-family:monospace;max-width:640px;margin:30px auto;padding:0 16px}
+button{padding:10px 16px;margin-right:8px}
+pre{white-space:pre-wrap;word-break:break-word;border:1px solid #999;padding:10px}
+</style>
+</head>
+<body>
+<p>Test di accesso al Tommaseo-Bellini</p>
+<button id="run">Esegui test</button><button id="clear">Cancella</button>
+<div id="out"></div>
+<script>
+const URLS = [
+  'https://api.tommaseobellini.it/api/items?Page=1&Size=10',
+  'https://api.tommaseobellini.it/api/item/15994'
+];
+const out = document.getElementById('out');
+document.getElementById('clear').onclick = () => out.textContent = '';
+document.getElementById('run').onclick = async () => {
+  out.textContent = '';
+  for (const url of URLS) {
+    const box = document.createElement('pre');
+    out.appendChild(box);
+    try {
+      const res = await fetch(url);
+      const text = await res.text();
+      box.textContent = url + '\nRISPOSTA ' + res.status + '\n' + text.slice(0, 1500);
+    } catch (e) {
+      box.textContent = url + '\nBLOCCATO: ' + e.message;
+    }
+  }
+};
+</script>
+</body>
+</html>
